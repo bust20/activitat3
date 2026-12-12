@@ -1,3 +1,5 @@
+import java.util.Comparator;
+
 public class HeapSort {
 
     public static <E> void sort(E[] elements, Comparator<? super E> cmp) {
@@ -23,6 +25,14 @@ public class HeapSort {
         //punto de entrada
         void heapSort() {
             heapify();
+
+            while (heapSize > 1) {
+                //cambiar la raiz por el ultimo elemento
+                swap(0, heapSize - 1);
+                //reordenar el array con -1 de longitud
+                heapSize--;
+                siftDown(0);
+            }
         }
 
         void heapify() {
@@ -37,31 +47,31 @@ public class HeapSort {
 
         void siftDown(int i) {
 
+            int left = 2 * i + 1;
+            int right = 2 * i + 2;
+            int largest;
 
-            if () {
+
+            if (left >= this.heapSize) {
                 // No existen hijos
-
-            } else if () {
-                //Existen los 2 hijos
-
-                //cual es el hijo mayor
-
-                //hace falta swap?
-
-            } else if () {
-                //Existe solo hijo izquierdo
-
-                //hace flata swap?
-
+                return;
             }
 
+            if (right < this.heapSize) {
+                //Existen los 2 hijos
+                //cual es el hijo mayor
+                largest = comparator.compare(elements[right], elements[left]) > 0 ? right : left;
 
-            if (this.comparator.compare(elements[2 * i + 1], elements[i]) > 0) {
-                swap(i, (2 * i + 1));
-            } else if (this.comparator.compare(elements[2 * i + 2], elements[i]) > 0) {
-                swap(i, (2 * i + 2));
             } else {
+                //Existe solo hijo izquierdo
+                largest = left;
+            }
 
+            //hace flata swap?
+            if (comparator.compare(elements[largest], elements[i]) > 0) {
+                swap(i, largest);
+                //compruebo si del swap hacia abajo se cumplen las condiciones
+                siftDown(largest);
             }
 
         }
